@@ -24,5 +24,3 @@ items:
                     strategyId: 1
                 - gitHubPullRequestDiscovery:
                     strategyId: 1
-    strategy:
-      allBranchesSame: {}

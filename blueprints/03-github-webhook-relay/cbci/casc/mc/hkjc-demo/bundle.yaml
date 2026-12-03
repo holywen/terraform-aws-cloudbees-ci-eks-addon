@@ -1,7 +1,7 @@
 apiVersion: "2"
 id: "hkjc-demo"
 description: "Workshop demo controller: receives GitHub webhooks relayed by blueprints/03-github-webhook-relay."
-version: "1"
+version: "2"
 parent: "mc-parent-bp03"
 allowCapExceptions: true
 jcascMergeStrategy: "errorOnConflict"
