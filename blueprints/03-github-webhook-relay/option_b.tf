@@ -4,8 +4,8 @@
 # Create a remotely-managed tunnel in the Cloudflare dashboard and add a public hostname whose
 # service is the controller Service, restricted to the webhook path only, e.g.
 #   hostname: hooks.example.com   service: http://hkjc-demo.cbci.svc:80
-#   path:     ^/hkjc-demo/github-webhook/
-# Then use https://hooks.example.com/hkjc-demo/github-webhook/ as the GitHub webhook URL.
+#   path:     ^/github-webhook/   (in-cluster Service serves Jenkins at the root; no /hkjc-demo prefix)
+# Then use https://hooks.example.com/github-webhook/ as the GitHub webhook URL.
 # Security note: this is still a public hostname that proxies into the cluster; limit the path,
 # and add Cloudflare WAF/Access rules. Signature validation happens on the controller.
 ################################################################################

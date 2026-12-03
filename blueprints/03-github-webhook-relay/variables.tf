@@ -66,11 +66,11 @@ variable "ci" {
 variable "jenkins_webhook_url" {
   description = <<-EOT
     In-cluster URL of the hkjc-demo managed controller's GitHub webhook endpoint (created by this blueprint's
-    CasC bundle). Used by the Option A relay. Modern CloudBees CI shape: http://<controller>.<namespace>.svc/<controller>/github-webhook/
-    (verify the Service port and context path in your install; the default is a placeholder).
+    CasC bundle). Used by the Option A relay. Verified on this blueprint: the controller Service (port 80) serves Jenkins at the root, so the in-cluster path is
+    http://<controller>.<namespace>.svc/github-webhook/ (the /<controller>/ prefix exists only on the public Ingress).
   EOT
   type        = string
-  default     = "http://hkjc-demo.cbci.svc/hkjc-demo/github-webhook/"
+  default     = "http://hkjc-demo.cbci.svc/github-webhook/"
 }
 
 ################################################################################

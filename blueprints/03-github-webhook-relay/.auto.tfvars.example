@@ -30,7 +30,7 @@ dh_reg_secret_auth = { # Required.
 github_app_id          = "123456"
 github_app_private_key_path = "~/secrets/example-app-pkcs8.pem"
 
-# jenkins_webhook_url = "http://hkjc-demo.cbci.svc/hkjc-demo/github-webhook/" # default; verify Service/port/path
+# jenkins_webhook_url = "http://hkjc-demo.cbci.svc/github-webhook/" # default; verify Service/port/path
 # create_cross_cloud_consumer = true # IAM user for a TKE relay (Option X)
 
 # Option B (Cloudflare Tunnel)
