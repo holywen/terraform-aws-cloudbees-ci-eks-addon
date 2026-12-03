@@ -1,6 +1,6 @@
 apiVersion: "2"
 id: "oc-bp03"
-version: "2"
+version: "3"
 jcasc:
   - jcasc.main.yaml
   - jcasc.security.yaml

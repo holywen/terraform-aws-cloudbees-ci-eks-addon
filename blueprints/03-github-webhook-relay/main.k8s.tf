@@ -78,6 +78,7 @@ module "eks_blueprints_addon_cbci" {
   trial_license = var.trial_license
 
   helm_config = {
+    version = "3.38679.0+6b1aab44b9b6" # 03: upgraded from the module default 3.28671.0+c09c0c4c48df (Jenkins 2.516.1 -> 2.580.3)
     values = [templatefile("k8s/cbci-values.yml", {
       cbciAppsNodeRole        = local.mng["cbci_apps"]["labels"].role
       cbciAppsTolerationKey   = local.mng["cbci_apps"]["taints"].key
