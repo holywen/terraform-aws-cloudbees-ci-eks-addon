@@ -142,7 +142,7 @@ module "eks" {
     # Note: Openldap requires x86_64 architecture
     shared_apps = {
       node_group_name = "shared"
-      instance_types  = ["m7a.2xlarge"]
+      instance_types  = ["m6a.2xlarge"] # 03: m7a is not offered in ap-southeast-1
       ami_type        = "BOTTLEROCKET_x86_64"
       platform        = "bottlerocket"
       min_size        = 1
@@ -410,7 +410,8 @@ resource "aws_backup_selection" "efs_backup_selection" {
 }
 
 resource "aws_iam_role" "backup_role" {
-  name = "efs-backup-role"
+  # 03: IAM names are global per account; "efs-backup-role" already exists from another deployment.
+  name = "${local.name}-efs-backup"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"

@@ -294,6 +294,10 @@ resource "kubernetes_deployment_v1" "relay" {
             value = var.aws_region
           }
           env {
+            name  = "AWS_DEFAULT_REGION" # boto3 does not read AWS_REGION
+            value = var.aws_region
+          }
+          env {
             name  = "HOME"
             value = "/tmp"
           }
