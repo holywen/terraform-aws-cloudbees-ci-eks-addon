@@ -27,6 +27,8 @@ def forward(msg):
         # Original signature: the controller re-verifies with its own copy of the secret.
         "X-Hub-Signature-256": a["signature"]["StringValue"],
     }
+    if "signature_sha1" in a:  # legacy header, still the only one some GitHub plugin versions check
+        headers["X-Hub-Signature"] = a["signature_sha1"]["StringValue"]
     r = requests.post(TARGET_URL, data=base64.b64decode(msg["Body"]), headers=headers, timeout=10)
     logging.info("delivery=%s event=%s -> HTTP %s", headers["X-GitHub-Delivery"], headers["X-GitHub-Event"], r.status_code)
     return r.ok

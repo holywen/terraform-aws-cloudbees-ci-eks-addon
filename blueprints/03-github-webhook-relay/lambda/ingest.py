@@ -64,6 +64,10 @@ def handler(event, context):
     def attr(v):
         return {"DataType": "String", "StringValue": v}
 
+    # The controller's GitHub plugin may only check the legacy SHA-1 header (observed on this CBCI version),
+    # so carry it along. GitHub sends both; if absent, derive it from the secret (the SHA-256 was verified above).
+    sha1 = headers.get("x-hub-signature") or "sha1=" + hmac.new(_webhook_secret(), raw, hashlib.sha1).hexdigest()
+
     sqs.send_message(
         QueueUrl=QUEUE_URL,
         MessageBody=encoded,
@@ -71,6 +75,7 @@ def handler(event, context):
             "event": attr(headers.get("x-github-event", "unknown")),
             "delivery": attr(delivery),
             "signature": attr(headers["x-hub-signature-256"]),
+            "signature_sha1": attr(sha1),
             "content_type": attr(headers.get("content-type", "application/json")),
         },
     )
