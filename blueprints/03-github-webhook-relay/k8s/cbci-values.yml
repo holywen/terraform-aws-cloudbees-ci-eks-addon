@@ -17,7 +17,7 @@ OperationsCenter:
       Enabled: true
       scmRepo: "https://github.com/holywen/terraform-aws-cloudbees-ci-eks-addon.git"
       scmBranch: workshop-hkjc-github-webhook-relay
-      scmBundlePath: blueprints/03-github-webhook-relay/cbci/casc/oc
+      scmBundlePath: blueprints/03-github-webhook-relay/cbci/casc/oc-bp03
       scmPollingInterval: PT20M
 Persistence:
   StorageClass: efs

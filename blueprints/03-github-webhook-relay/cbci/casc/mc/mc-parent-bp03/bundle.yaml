@@ -1,5 +1,5 @@
 apiVersion: "2"
-id: "mc-parent"
+id: "mc-parent-bp03"
 description: "Parent CasC bundle. It is tested for the CloudBees CI blueprint add-on: At scale."
 version: "1"
 jcasc:

@@ -11,8 +11,8 @@ For the base architecture see the [02 README](../02-at-scale/README.md). The wor
 
 | Path | Change |
 |---|---|
-| `k8s/cbci-values.yml`, `cbci/casc/oc/variables.yaml` | OC bundle retriever / `cascBranch` point at the fork branch `workshop-hkjc-github-webhook-relay` |
-| `cbci/casc/oc/items.root.yaml`, `oc/bundle.yaml` | New managed controller `hkjc-demo` (created via CasC, not manually); OC bundle version bumped |
+| `k8s/cbci-values.yml`, `cbci/casc/oc-bp03/variables.yaml` | OC bundle retriever / `cascBranch` point at the fork branch `workshop-hkjc-github-webhook-relay` |
+| `cbci/casc/oc-bp03/items.root.yaml`, `oc-bp03/bundle.yaml` | New managed controller `hkjc-demo` (created via CasC, not manually); OC bundle version bumped |
 | `cbci/casc/mc/hkjc-demo/` | Controller bundle: GitHub plugin webhook secret, credential, multibranch job `github-demo` |
 | `main.k8s.tf`, `k8s/secrets-values.yml` | `random_string.github_webhook` → CasC secret `sec_githubWebhookSecret` (single source of truth for the webhook secret) |
 | `option_a.tf` … `option_c.tf`, `lambda/`, `relay/`, `demo/`, `build.sh` | The relay stack and demo assets |
@@ -85,3 +85,5 @@ Then:
 ## Destroy
 
 Use `(cd .. && DESTROY_WL_ONLY=false ROOT=03-github-webhook-relay make destroy)`, which follows 02's ordered teardown (`helpers.sh` `tf-destroy`); see the 02 README for the Prometheus cleanup note (`kube-prometheus-destroy.sh`). A plain `terraform destroy` is not enough for 02-style stacks.
+
+> **Bundle directory names carry a `-bp03` suffix** (`oc-bp03`, `mc-parent-bp03`, `mc-ha-bp03`, `mc-none-ha-bp03`). The OC's duplicate-bundle scan keys on folder name across the whole branch, so reusing 02's names (`oc`, `mc-*`) in the same branch fails with "Duplicated bundles found".

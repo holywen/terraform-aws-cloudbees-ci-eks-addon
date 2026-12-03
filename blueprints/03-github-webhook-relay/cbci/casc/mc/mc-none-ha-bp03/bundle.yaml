@@ -1,8 +1,8 @@
 apiVersion: "2"
-id: "mc-none-ha"
+id: "mc-none-ha-bp03"
 description: "CasC bundle for non-HA controllers. It is tested for the CloudBees CI blueprint add-on: At scale."
 version: "1"
-parent: "mc-parent"
+parent: "mc-parent-bp03"
 allowCapExceptions: true
 jcascMergeStrategy: "errorOnConflict"
 jcasc:
