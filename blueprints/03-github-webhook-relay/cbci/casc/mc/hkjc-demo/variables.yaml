@@ -1,0 +1,4 @@
+variables:
+  # Demo repository the multibranch job scans. Private repo: scanned with the GitHub App credential "github-app" (see jcasc.github.yaml).
+  - githubDemoOwner: "holywen"
+  - githubDemoRepo: "sdlc-metrics-cijenkins-tutorial"

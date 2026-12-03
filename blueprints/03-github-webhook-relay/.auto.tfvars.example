@@ -1,0 +1,45 @@
+hosted_zone = "acme.domain.com" # Required. Route 53 Hosted Zone to host CloudBees CI subdomains records. Replace Default values by your own.
+
+trial_license = { # Required. CloudBees CI Trial license details for evaluation. Replace Default values by your own.
+  first_name  = "Foo"
+  last_name  = "Bar"
+  email = "foo.bar@acme.com"
+  company = "Acme Inc."
+}
+
+dh_reg_secret_auth = { # Required.
+  username = "foo"
+  password = "d0ckerPass12"
+  email    = "foo.bar@acme.com"
+}
+
+# tags = {  # Optional. Tags for the resources created. Default set to empty. Shared among all.
+#   "cb-owner" : "team-services"
+#   "cb-user" : "demo-user"
+#   "cb-purpose" : "demo-env"
+# }
+
+# suffix = my-demo #Optional
+
+# aws_region = "us-west-2" #Optional
+
+# ---- Blueprint 03 additions (fictional placeholders) ----
+
+# Required: GitHub App (CasC credential "github-app" in the hkjc-demo controller; also used by Option C).
+# Key must be PKCS#8; convert the GitHub-issued key first (see variables.tf). Keep the file outside the repo.
+github_app_id          = "123456"
+github_app_private_key_path = "~/secrets/example-app-pkcs8.pem"
+
+# jenkins_webhook_url = "http://hkjc-demo.cbci.svc/hkjc-demo/github-webhook/" # default; verify Service/port/path
+# create_cross_cloud_consumer = true # IAM user for a TKE relay (Option X)
+
+# Option B (Cloudflare Tunnel)
+# enable_option_b         = true
+# cloudflare_tunnel_token = "<tunnel token>"
+
+# Option C (Actions Runner Controller)
+# enable_option_c            = true
+# github_config_url          = "https://github.com/example-org/example-repo"
+# arc_github_app_id              = "234567"   # separate App, repo Administration write
+# arc_github_app_installation_id = "7654321"
+# arc_github_app_private_key_path     = "~/secrets/example-arc-app.pem" # as downloaded

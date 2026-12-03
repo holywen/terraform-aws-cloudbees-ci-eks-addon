@@ -1,0 +1,15 @@
+// Option D demo: SCM polling, no webhook at all. Put in the demo repo root.
+// Create a Multibranch Pipeline on the controller using a GitHub App credential, and under
+// "Scan Multibranch Pipeline Triggers" enable "Periodically if not otherwise run" (e.g. 2 minutes).
+// Trade-off: latency up to the interval, and GitHub API calls on every scan (rate limits).
+pipeline {
+  agent any
+  stages {
+    stage('Hello') {
+      steps {
+        echo "Triggered by: ${currentBuild.getBuildCauses()}"
+        sh 'git log -1 --oneline'
+      }
+    }
+  }
+}

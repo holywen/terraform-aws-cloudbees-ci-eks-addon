@@ -1,0 +1,3 @@
+plugins:
+  - id: github
+  - id: workflow-multibranch

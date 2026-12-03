@@ -1,0 +1,28 @@
+removeStrategy:
+  rbac: SYNC
+  items: NONE
+items:
+  - kind: multibranch
+    name: github-demo
+    displayName: github-demo
+    description: "Scans the demo repo. Built by webhook events (Options A/B), by the Actions bridge (C), or by periodic scan (D)."
+    projectFactory:
+      workflowBranchProjectFactory:
+        scriptPath: Jenkinsfile
+    sourcesList:
+      - branchSource:
+          source:
+            github:
+              id: "github-demo"
+              credentialsId: "github-app"
+              repoOwner: "${githubDemoOwner}"
+              repository: "${githubDemoRepo}"
+              repositoryUrl: "https://github.com/${githubDemoOwner}/${githubDemoRepo}"
+              configuredByUrl: true
+              traits:
+                - gitHubBranchDiscovery:
+                    strategyId: 1
+                - gitHubPullRequestDiscovery:
+                    strategyId: 1
+    strategy:
+      allBranchesSame: {}

@@ -1,0 +1,25 @@
+# The webhook shared secret comes from the CasC secrets volume (sec_githubWebhookSecret), the same
+# value the Option A ingest validates at the edge, so the controller re-verifies the original
+# X-Hub-Signature-256 end to end. Field names follow the GitHub plugin JCasC schema (verify on first boot).
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - string:
+              scope: SYSTEM
+              id: "github-webhook-secret"
+              description: "GitHub webhook shared secret (HMAC-SHA256)"
+              secret: "${sec_githubWebhookSecret}"
+          # GitHub App for outbound API calls (repo scan, PR/branch discovery, commit status).
+          # The key must be PKCS#8 ("BEGIN PRIVATE KEY"); see README. Field names: verify on first boot.
+          - gitHubApp:
+              scope: GLOBAL
+              id: "github-app"
+              description: "GitHub App for HKJC workshop"
+              appID: "${sec_githubAppId}"
+              privateKey: "${sec_githubAppPrivateKey}"
+              owner: "${githubDemoOwner}"
+unclassified:
+  gitHubPluginConfig:
+    hookSecretConfigs:
+      - credentialsId: "github-webhook-secret"

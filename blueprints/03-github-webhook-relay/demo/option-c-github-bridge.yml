@@ -1,0 +1,24 @@
+# Option C demo workflow: runs on the in-cluster self-hosted runner (outbound-only to GitHub)
+# and triggers the Jenkins job through the in-cluster Service. Place in the demo repo at
+# .github/workflows/jenkins-bridge.yml.
+# Repo secrets: JENKINS_USER, JENKINS_API_TOKEN (a user API token, least privilege: Job/Build only).
+# Placeholders below are fictional; adjust the controller name, namespace and job.
+name: jenkins-bridge
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  trigger:
+    runs-on: hkjc-arc # = runner_scale_set_name
+    steps:
+      - name: Trigger Jenkins build
+        env:
+          JENKINS_URL: http://hkjc-demo.cbci.svc/hkjc-demo
+          JENKINS_USER: ${{ secrets.JENKINS_USER }}
+          JENKINS_API_TOKEN: ${{ secrets.JENKINS_API_TOKEN }}
+        run: |
+          curl --fail --silent --show-error -X POST \
+            --user "$JENKINS_USER:$JENKINS_API_TOKEN" \
+            "$JENKINS_URL/job/github-demo/job/main/build"
