@@ -24,13 +24,13 @@ resource "kubernetes_secret_v1" "cloudflared" {
     namespace = kubernetes_namespace_v1.cloudflared[0].metadata[0].name
   }
   data = {
-    token = var.cloudflare_tunnel_token
+    token = local.cloudflare_tunnel_token
   }
 
   lifecycle {
     precondition {
-      condition     = var.cloudflare_tunnel_token != ""
-      error_message = "cloudflare_tunnel_token is required when enable_option_b is true."
+      condition     = local.cloudflare_tunnel_token != ""
+      error_message = "cloudflare_tunnel_token or cloudflare_tunnel_token_path is required when enable_option_b is true."
     }
   }
 }

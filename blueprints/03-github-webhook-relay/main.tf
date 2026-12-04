@@ -16,6 +16,7 @@ data "aws_availability_zones" "available" {
 locals {
   github_app_private_key     = file(pathexpand(var.github_app_private_key_path))
   arc_github_app_private_key = var.arc_github_app_private_key_path == "" ? "" : file(pathexpand(var.arc_github_app_private_key_path))
+  cloudflare_tunnel_token    = var.cloudflare_tunnel_token != "" ? var.cloudflare_tunnel_token : (var.cloudflare_tunnel_token_path == "" ? "" : trimspace(file(pathexpand(var.cloudflare_tunnel_token_path))))
   name                       = var.suffix == "" ? "cbci-bp03" : "cbci-bp03-${var.suffix}"
 
   vpc_cidr = "10.0.0.0/16"

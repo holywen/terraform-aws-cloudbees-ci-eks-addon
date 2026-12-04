@@ -124,10 +124,16 @@ variable "cloudflare_tunnel_token" {
   sensitive   = true
 }
 
-variable "cloudflared_image" {
-  description = "cloudflared image. Pin a specific tag outside demos."
+variable "cloudflare_tunnel_token_path" {
+  description = "Path to a file containing the tunnel token (alternative to cloudflare_tunnel_token; .tfvars cannot call file()). Keep the file outside the repo, mode 600."
   type        = string
-  default     = "cloudflare/cloudflared:latest"
+  default     = ""
+}
+
+variable "cloudflared_image" {
+  description = "cloudflared image, pinned to a tag that exists on Docker Hub (checked 2026-12-03)."
+  type        = string
+  default     = "cloudflare/cloudflared:2026.11.2"
 }
 
 ################################################################################
