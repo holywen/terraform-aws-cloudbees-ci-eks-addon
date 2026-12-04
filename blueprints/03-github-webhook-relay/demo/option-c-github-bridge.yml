@@ -1,24 +1,32 @@
-# Option C demo workflow: runs on the in-cluster self-hosted runner (outbound-only to GitHub)
-# and triggers the Jenkins job through the in-cluster Service. Place in the demo repo at
-# .github/workflows/jenkins-bridge.yml.
-# Repo secrets: JENKINS_USER, JENKINS_API_TOKEN (a user API token, least privilege: Job/Build only).
-# Placeholders below are fictional; adjust the controller name, namespace and job.
+# Option C demo workflow: runs on the in-cluster self-hosted runner (ARC; the runner only connects
+# OUTBOUND to GitHub) and forwards the GitHub event to the controller's in-cluster webhook endpoint,
+# signed with the shared webhook secret. No inbound path, no Jenkins user token needed.
+# Place in the demo repo at .github/workflows/jenkins-bridge.yml.
+# Repo secret: JENKINS_WEBHOOK_SECRET (same value as the controller's sec_githubWebhookSecret).
 name: jenkins-bridge
 on:
   push:
-    branches: [main]
   pull_request:
 
 jobs:
-  trigger:
+  forward:
     runs-on: hkjc-arc # = runner_scale_set_name
     steps:
-      - name: Trigger Jenkins build
+      - name: Forward event to the Jenkins controller
         env:
-          JENKINS_URL: http://hkjc-demo.cbci.svc
-          JENKINS_USER: ${{ secrets.JENKINS_USER }}
-          JENKINS_API_TOKEN: ${{ secrets.JENKINS_API_TOKEN }}
+          JENKINS_WEBHOOK_URL: http://hkjc-demo.cbci.svc/github-webhook/
+          WEBHOOK_SECRET: ${{ secrets.JENKINS_WEBHOOK_SECRET }}
         run: |
-          curl --fail --silent --show-error -X POST \
-            --user "$JENKINS_USER:$JENKINS_API_TOKEN" \
-            "$JENKINS_URL/job/github-demo/job/main/build"
+          # GITHUB_EVENT_PATH holds the event payload; sign and send it unchanged.
+          # Send both signature headers and X-GitHub-Delivery like GitHub does: on this CBCI version
+          # the controller answers 400 "No valid signature found" if the delivery header is missing.
+          SIG1=$(openssl dgst -sha1   -hmac "$WEBHOOK_SECRET" -r "$GITHUB_EVENT_PATH" | cut -d' ' -f1)
+          SIG256=$(openssl dgst -sha256 -hmac "$WEBHOOK_SECRET" -r "$GITHUB_EVENT_PATH" | cut -d' ' -f1)
+          curl --fail --silent --show-error -o /dev/null -w "controller HTTP %{http_code}\n" \
+            -X POST "$JENKINS_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -H "X-GitHub-Event: $GITHUB_EVENT_NAME" \
+            -H "X-GitHub-Delivery: actions-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            -H "X-Hub-Signature: sha1=$SIG1" \
+            -H "X-Hub-Signature-256: sha256=$SIG256" \
+            --data-binary @"$GITHUB_EVENT_PATH"
