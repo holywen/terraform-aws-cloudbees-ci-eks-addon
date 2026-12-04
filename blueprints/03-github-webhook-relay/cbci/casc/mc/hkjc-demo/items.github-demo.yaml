@@ -6,6 +6,10 @@ items:
     name: github-demo
     displayName: github-demo
     description: "Scans the demo repo. Built by webhook events (Options A/B), by the Actions bridge (C), or by periodic scan (D)."
+    # Option D: periodic scan (no webhook needed). Interval is a minimum-latency/API-quota trade-off.
+    triggers:
+      - periodicFolderTrigger:
+          interval: "${githubDemoScanInterval}"
     projectFactory:
       workflowBranchProjectFactory:
         scriptPath: Jenkinsfile

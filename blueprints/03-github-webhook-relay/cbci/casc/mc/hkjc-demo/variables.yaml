@@ -2,3 +2,6 @@ variables:
   # Demo repository the multibranch job scans. Private repo: scanned with the GitHub App credential "github-app" (see jcasc.github.yaml).
   - githubDemoOwner: "holywen"
   - githubDemoRepo: "sdlc-metrics-cijenkins-tutorial"
+  # Option D: periodic scan interval of github-demo (periodicFolderTrigger values: 1m,2m,5m,10m,30m,1h,...,1d).
+  # Use "2m" for the Option D demo; use a long value (e.g. "1d") while demoing A/B/C so polling does not mask webhook behaviour.
+  - githubDemoScanInterval: "2m"
