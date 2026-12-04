@@ -2,16 +2,7 @@ removeStrategy:
   rbac: SYNC
   items: NONE
 items:
-  # Non-Casc
-  - kind: managedController
-    name: team-a
-    configuration:
-      kubernetes:
-        memory: 2048
-        cpus: 1.0
-        disk: 10
-        nodeSelectors: topology.kubernetes.io/zone=${sec_awsRegion}a,role=cb-apps
-        storageClassName: "gp3-a"
+  # 03: team-a (from blueprint 02) also removed; only the workshop controller remains.
   # 03: team-b / team-c-ha (from blueprint 02) removed for the workshop; mc-*-bp03 bundles are kept for reference.
   # Workshop demo: GitHub webhook relay target (CasC, Non-HA). See blueprints/03-github-webhook-relay
   - kind: managedController
