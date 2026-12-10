@@ -1,13 +1,12 @@
 apiVersion: "2"
 id: "oc-bp03"
-version: "6"
+version: "7"
 jcasc:
   - jcasc.main.yaml
   - jcasc.security.yaml
   - jcasc.k8s-agents.yaml
   - jcasc.support.yaml
 items:
-  - items.admin-folder.yaml
   - items.root.yaml
 plugins:
   - plugins.yaml
